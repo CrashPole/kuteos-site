@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/web-CBoUVizn.js","assets/dist-ac4sR4zz.js"])))=>i.map(i=>d[i]);
+import{registerPlugin as e}from"./dist-ac4sR4zz.js";import{u as t}from"./index-Dbl71DCk.js";var n=e(`App`,{web:()=>t(()=>import(`./web-CBoUVizn.js`).then(e=>new e.AppWeb),__vite__mapDeps([0,1]))});export{n as App};

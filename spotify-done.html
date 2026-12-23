@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Spotify · Kuteos</title>
@@ -26,27 +27,8 @@
     <img src="/logo.svg" alt="">
     <h1 id="title">Spotify</h1>
     <p id="text">Back to Kuteos.</p>
-    <a href="/#shelf">Open Kuteos</a>
+    <a id="open" href="/#shelf">Open Kuteos</a>
   </main>
-  <script>
-    // The spotify function sends the sign-in here with #ok or #error=<reason>.
-    var hash = location.hash.slice(1)
-    var reason = (hash.match(/^error=([\w-]{1,40})$/) || [])[1]
-    var title = document.getElementById('title')
-    var text = document.getElementById('text')
-    if (hash === 'ok') {
-      title.textContent = 'Spotify is connected'
-      text.textContent = 'Your Shelf now shows audiobooks, episodes and podcasts from Spotify. You can close this tab.'
-    } else if (reason === 'access_denied') {
-      title.textContent = 'Nothing was connected'
-      text.textContent = 'You said no on Spotify, so Kuteos has no access. You can connect any time from Read → Shelf.'
-    } else if (reason === 'expired' || reason === 'state') {
-      title.textContent = 'That link ran out'
-      text.textContent = 'Sign-in links work once, for 15 minutes. Press Connect Spotify on Read → Shelf again.'
-    } else if (reason) {
-      title.textContent = 'Spotify didn’t connect'
-      text.textContent = 'Something went wrong on the way back. Try Connect Spotify on Read → Shelf again.'
-    }
-  </script>
+  <script src="/spotify-done.js"></script>
 </body>
 </html>

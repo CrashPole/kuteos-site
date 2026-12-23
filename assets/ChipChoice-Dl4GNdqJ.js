@@ -1,0 +1,1 @@
+import{n as e}from"./react-fT3PQ0Rj.js";var t=e();function n({label:e,options:n,value:r,onChange:i}){return(0,t.jsx)(`div`,{className:`chips`,role:`group`,"aria-label":e,children:n.map(e=>(0,t.jsx)(`button`,{type:`button`,className:`chip cat-tab`,"aria-pressed":e.id===r,"aria-current":e.id===r?`true`:void 0,onClick:()=>i(e.id),children:e.label},e.id))})}export{n as t};

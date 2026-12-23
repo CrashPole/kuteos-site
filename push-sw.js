@@ -8,6 +8,29 @@
 
 const KUTEOS_OPEN = 'kuteos:open'
 
+/** Whether Kuteos is in Turkish on this device. The page says so in a cache (src/start.tsx): a worker can't read localStorage. */
+async function kuteosInTurkish() {
+  try {
+    const kept = await caches.match('/language', { cacheName: 'kuteos-language' })
+    return kept ? (await kept.text()) === 'tr' : false
+  } catch {
+    return false
+  }
+}
+
+/** The reminder in Turkish. The server writes it in English and sends along what it counted. */
+function kuteosTurkish({ routine, open, total }) {
+  const [title, when, those] = { morning: ['Günaydın', 'sabah', 'Sabahki'], evening: ['İyi akşamlar', 'akşam', 'Akşamki'] }[routine] || []
+  if (!title || !(open > 0) || !(total > 0)) return { body: 'Alışkanlıklarınızın zamanı geldi.' }
+  return {
+    title,
+    body:
+      open === total
+        ? `Bugün ${open} ${when} alışkanlığı var. Başlamak için dokunun.`
+        : `${those} ${total} alışkanlıktan ${open} tanesi kaldı. Devam etmek için dokunun.`,
+  }
+}
+
 /** Only a hash inside the app, so a message can never open another site. */
 function kuteosHash(value) {
   return typeof value === 'string' && /^#[A-Za-z0-9/_-]*$/.test(value) ? value : '#today'
@@ -25,16 +48,18 @@ self.addEventListener('push', (event) => {
     data = {}
   }
   const scope = self.registration.scope
-  const title = kuteosText(data.title, 'Kuteos', 80)
-  const options = {
-    body: kuteosText(data.body, 'Time for your practices.', 200),
-    tag: kuteosText(data.tag, 'kuteos-reminder', 40),
-    renotify: false,
-    icon: new URL('icon-192.png', scope).href,
-    badge: new URL('icon-192.png', scope).href,
-    data: { hash: kuteosHash(data.url) },
+  const show = (turkish) => {
+    const { title, body } = turkish ? { ...data, ...kuteosTurkish(data) } : data
+    return self.registration.showNotification(kuteosText(title, 'Kuteos', 80), {
+      body: kuteosText(body, 'Time for your practices.', 200),
+      tag: kuteosText(data.tag, 'kuteos-reminder', 40),
+      renotify: false,
+      icon: new URL('icon-192.png', scope).href,
+      badge: new URL('icon-192.png', scope).href,
+      data: { hash: kuteosHash(data.url) },
+    })
   }
-  event.waitUntil(self.registration.showNotification(title, options))
+  event.waitUntil(kuteosInTurkish().then(show))
 })
 
 self.addEventListener('notificationclick', (event) => {

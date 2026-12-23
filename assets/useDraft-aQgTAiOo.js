@@ -1,0 +1,1 @@
+import{r as e}from"./react-fT3PQ0Rj.js";var t=e();function n(e,n){let[r,i]=(0,t.useState)(null);return{value:r??e,onChange:e=>i(e.target.value),onBlur:()=>{r!==null&&r!==e&&n(r),i(null)}}}export{n as t};

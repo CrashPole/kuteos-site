@@ -1,0 +1,1 @@
+import{r as e}from"./react-fT3PQ0Rj.js";var t=e();function n(e){try{let t=JSON.parse(localStorage.getItem(e)??`null`);return t&&typeof t==`object`?t:{}}catch{return{}}}function r(e,r={}){let[i,a]=(0,t.useState)(()=>({...n(e),...r}));return[i,(t,n)=>a(r=>{let i={...r,[t]:n};try{localStorage.setItem(e,JSON.stringify(i))}catch{}return i})]}export{r as t};

@@ -1,1 +1,0 @@
-import{r as e}from"./react-fT3PQ0Rj.js";var t=e();function n(e){(0,t.useLayoutEffect)(()=>{if(!e)return;let t=document.activeElement;return()=>{t instanceof HTMLElement&&t.focus()}},[e])}export{n as t};

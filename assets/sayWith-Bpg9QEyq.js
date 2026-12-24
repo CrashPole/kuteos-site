@@ -1,1 +1,0 @@
-import{n as e,r as t}from"./react-fT3PQ0Rj.js";import{c as n}from"./index-Bq7-hkrk.js";var r=t(),i=e();function a(e,t){return n(e).split(/\{(\w+)\}/).map((e,n)=>n%2?(0,i.jsx)(r.Fragment,{children:t[e]},n):e)}export{a as t};

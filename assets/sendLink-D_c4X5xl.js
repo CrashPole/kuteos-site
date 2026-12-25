@@ -1,1 +1,0 @@
-import{Qn as e,bt as t,gt as n,o as r}from"./store-ByUCjwpo.js";import{l as i}from"./index-Dw_mCO4X.js";async function a(a){let o=n();try{let{queued:n}=await r(a);return t(n?i(`Saved on this device. It shows here once you’re back online.`):o===`google`?i(`Saved. Kuteos is reading the page.`):e(n,o)),!0}catch{return t(i(`Couldn’t save that. Try again.`)),!1}}export{a as t};

@@ -1,0 +1,1 @@
+var e=[`pointerdown`,`keydown`],t={capture:!0};function n(n=document){let r=()=>{n.removeEventListener(`click`,i,t);for(let i of e)n.removeEventListener(i,r,t)},i=e=>{e.preventDefault(),e.stopPropagation(),r()};n.addEventListener(`click`,i,t);for(let i of e)n.addEventListener(i,r,t)}export{n as t};

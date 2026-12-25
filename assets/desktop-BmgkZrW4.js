@@ -1,0 +1,1 @@
+var e=typeof window<`u`&&(`__KUTEOS_DESKTOP__`in window||`__TAURI_INTERNALS__`in window),t=e&&window.__KUTEOS_DESKTOP__===`saves`,n=`kuteos:saved`,r=`kuteos:capture`;export{t as i,n,e as r,r as t};

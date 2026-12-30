@@ -1,0 +1,1 @@
+import{r as e}from"./desktop-BmgkZrW4.js";import{i as t}from"./native-P5Em1kAP.js";var n=`https://kuteos.com/`,r=()=>e||t?n:new URL(`/`,window.location.origin).href;export{r as t};

@@ -1,1 +1,0 @@
-import{r as e}from"./react-fT3PQ0Rj.js";var t=e();function n(){let[e,n]=(0,t.useState)(0);return[(0,t.useCallback)(e=>{if(!e)return;let t=()=>n(e.clientWidth);t();let r=new ResizeObserver(t);return r.observe(e),()=>r.disconnect()},[]),e]}export{n as t};

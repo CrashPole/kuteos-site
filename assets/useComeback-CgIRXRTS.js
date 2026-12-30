@@ -1,1 +1,0 @@
-import{r as e}from"./react-fT3PQ0Rj.js";var t=e();function n(e,n){(0,t.useEffect)(()=>{if(!e)return;let t=()=>{document.visibilityState===`visible`&&n()};return window.addEventListener(`online`,t),document.addEventListener(`visibilitychange`,t),()=>{window.removeEventListener(`online`,t),document.removeEventListener(`visibilitychange`,t)}},[e,n])}export{n as t};

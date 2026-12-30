@@ -18,16 +18,22 @@ async function kuteosInTurkish() {
   }
 }
 
-/** The reminder in Turkish. The server writes it in English and sends along what it counted. */
-function kuteosTurkish({ routine, open, total }) {
-  const [title, when, those] = { morning: ['Günaydın', 'sabah', 'Sabahki'], evening: ['İyi akşamlar', 'akşam', 'Akşamki'] }[routine] || []
-  if (!title || !(open > 0) || !(total > 0)) return { body: 'Alışkanlıklarınızın zamanı geldi.' }
+/** What it says, out of what the server counted: the same as in the iPhone's app (src/lib/phonePlan.ts). */
+function kuteosWords({ routine, open, total }, turkish) {
+  if (!['morning', 'evening'].includes(routine) || !(open > 0) || !(total > 0)) return turkish ? { body: 'Alışkanlıklarınızın zamanı geldi.' } : {}
+  const morning = routine === 'morning'
+  if (turkish) {
+    return {
+      title: morning ? 'Günaydın' : 'İyi akşamlar',
+      body:
+        open === total
+          ? `Bugün ${open} ${morning ? 'sabah' : 'akşam'} alışkanlığı var.`
+          : `${morning ? 'Sabahki' : 'Akşamki'} ${total} alışkanlıktan ${open} tanesi kaldı.`,
+    }
+  }
   return {
-    title,
-    body:
-      open === total
-        ? `Bugün ${open} ${when} alışkanlığı var. Başlamak için dokunun.`
-        : `${those} ${total} alışkanlıktan ${open} tanesi kaldı. Devam etmek için dokunun.`,
+    title: morning ? 'Good morning' : 'Good evening',
+    body: open === total ? `${open} ${routine} ${open === 1 ? 'practice' : 'practices'} today.` : `${open} of ${total} ${routine} practices still to do.`,
   }
 }
 
@@ -49,13 +55,15 @@ self.addEventListener('push', (event) => {
   }
   const scope = self.registration.scope
   const show = (turkish) => {
-    const { title, body } = turkish ? { ...data, ...kuteosTurkish(data) } : data
+    const { title, body } = { ...data, ...kuteosWords(data, turkish) }
+    const picture = ['morning', 'evening'].includes(data.routine) ? `note-${data.routine}.png` : 'icon-192.png'
     return self.registration.showNotification(kuteosText(title, 'Kuteos', 80), {
       body: kuteosText(body, 'Time for your practices.', 200),
       tag: kuteosText(data.tag, 'kuteos-reminder', 40),
       renotify: false,
-      icon: new URL('icon-192.png', scope).href,
-      badge: new URL('icon-192.png', scope).href,
+      icon: new URL(picture, scope).href,
+      // Android keeps only its shape, in one colour.
+      badge: new URL('badge.png', scope).href,
       data: { hash: kuteosHash(data.url) },
     })
   }
